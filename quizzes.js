@@ -393,7 +393,7 @@
     if (!quizzes.length) {
       body.innerHTML =
         '<div class="q-empty"><div class="q-empty-ico">🗂️</div><h3>No quizzes yet</h3>' +
-        '<p>Build your first quiz by pasting your multiple-choice questions — it takes a minute.</p>' +
+        '<p>Paste in your questions and you\'ll have your first one ready in about a minute.</p>' +
         '<div style="margin-top:18px"><button class="q-btn q-btn-primary q-btn-lg" id="emptyCreateBtn">+ Create your first quiz</button></div></div>';
       $('emptyCreateBtn').addEventListener('click', function () { openStudio(null); });
       return;
