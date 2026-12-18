@@ -17,6 +17,24 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- Theme toggle (light / dark) ---------- */
+  var themeBtn = document.getElementById("themeToggle");
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    var light = root.getAttribute("data-theme") === "light";
+    themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var light = root.getAttribute("data-theme") === "light";
+      if (light) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", "light");
+      try { localStorage.setItem("pf-theme", light ? "dark" : "light"); } catch (e) {}
+      syncThemeLabel();
+    });
+  }
+
   /* ---------- Counters ---------- */
   var counted = new WeakSet();
   function animateCount(el) {

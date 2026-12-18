@@ -258,6 +258,10 @@ section{position:relative}
 .scale__grid span:nth-child(3n){background:rgba(236,28,43,.25);border-color:rgba(236,28,43,.4)}
 .scale__cols{margin-top:20px;font-size:13px;color:var(--ink-dim)}
 .scale__cols b{font-family:var(--font-d);color:var(--accent);font-size:1.2em}
+.scale__brand{display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;border-radius:16px;padding:15px 26px;margin-bottom:26px;
+  border:1px solid rgba(0,0,0,.06);box-shadow:0 16px 42px -20px rgba(0,0,0,.65)}
+.scale__brand img{height:38px;width:auto;display:block}
 
 .proj__questions{margin-bottom:22px}
 .proj__qh{font-family:var(--font-d);font-size:13px;color:var(--ink);margin-bottom:10px}
@@ -459,3 +463,84 @@ section{position:relative}
   .plug line,.plug rect{stroke:var(--accent)}
   .plug .plug__spark{opacity:1}
 }
+
+/* ============================================================
+   LIGHT THEME  ·  html[data-theme="light"]
+   A real light treatment, not an inversion. Bright editorial
+   canvas, deeper red for contrast, wire calmed down on white.
+   ============================================================ */
+:root{color-scheme:dark}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg-2:#f6f6f8;
+  --surface:#ffffff;
+  --surface-2:#f0f0f3;
+  --line:rgba(17,17,22,.10);
+  --line-2:rgba(17,17,22,.17);
+  --ink:#16161b;
+  --ink-dim:#55555d;
+  --ink-faint:#8a8a93;
+  --accent:#e0101e;
+  --accent-2:#a60c15;
+  --accent-ink:#ffffff;
+  --glow:rgba(224,16,30,.22);
+}
+body{transition:background-color .4s var(--ease),color .4s var(--ease)}
+
+/* nav */
+html[data-theme="light"] .nav.scrolled{background:rgba(255,255,255,.82);border-bottom-color:var(--line)}
+
+/* theme toggle button */
+.nav__tools{display:flex;align-items:center;gap:16px}
+.theme-toggle{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-2);color:var(--ink-dim);cursor:pointer;flex:none;
+  transition:color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent);box-shadow:0 0 18px -6px var(--glow)}
+.theme-toggle svg{display:block}
+.theme-toggle .ic-moon{display:none}
+html[data-theme="light"] .theme-toggle .ic-sun{display:none}
+html[data-theme="light"] .theme-toggle .ic-moon{display:block}
+
+/* wire: solid and calm on white */
+html[data-theme="light"] .spine__track{stroke:rgba(17,17,22,.09)}
+html[data-theme="light"] .spine__node{border-color:rgba(17,17,22,.22)}
+html[data-theme="light"] .spine__draw{filter:drop-shadow(0 0 2px rgba(224,16,30,.25))}
+html[data-theme="light"] .spine__pulse{box-shadow:0 0 7px rgba(224,16,30,.55),0 0 14px rgba(224,16,30,.25)}
+
+/* hero chaos layer on light */
+html[data-theme="light"] .hero__grid{
+  background-image:
+    linear-gradient(rgba(17,17,22,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(17,17,22,.05) 1px,transparent 1px)}
+html[data-theme="light"] .junk b{color:rgba(17,17,22,.07)}
+html[data-theme="light"] .junk b.err{color:rgba(224,16,30,.15)}
+html[data-theme="light"] .hero__noise .chip{background:rgba(17,17,22,.02);border-color:var(--line)}
+html[data-theme="light"] .chip.glitch{animation-name:chipFlkLight}
+@keyframes chipFlkLight{
+  0%,93%,100%{text-shadow:none}
+  94%{text-shadow:-1.5px 0 rgba(224,16,30,.55);color:rgba(17,17,22,.4)}
+  96%{text-shadow:1.5px 0 rgba(224,16,30,.4)}
+  97%{text-shadow:none}
+}
+
+/* cards lift off the white page with a soft shadow */
+html[data-theme="light"] .case,
+html[data-theme="light"] .proj,
+html[data-theme="light"] .skillcol{box-shadow:0 1px 2px rgba(17,17,22,.04),0 18px 40px -26px rgba(17,17,22,.28)}
+html[data-theme="light"] .case{background:linear-gradient(180deg,#fff,var(--bg-2))}
+html[data-theme="light"] .proj__shot{background:var(--surface-2)}
+
+/* stat + accent tints read cleaner on white */
+html[data-theme="light"] .stat--accent{background:linear-gradient(180deg,rgba(224,16,30,.06),transparent);border-color:rgba(224,16,30,.28)}
+html[data-theme="light"] .case:hover .stat--accent{box-shadow:0 0 34px -14px var(--glow)}
+html[data-theme="light"] .agent__msg--bot{background:linear-gradient(180deg,rgba(224,16,30,.07),rgba(224,16,30,.02));border-color:rgba(224,16,30,.26)}
+html[data-theme="light"] .scale__grid span:nth-child(3n){background:rgba(224,16,30,.16);border-color:rgba(224,16,30,.3)}
+html[data-theme="light"] .bi-diagram__hub-card{background:linear-gradient(180deg,rgba(224,16,30,.09),transparent);border-color:rgba(224,16,30,.3)}
+
+/* zepto logo badge: give it a touch more lift on the light panel */
+html[data-theme="light"] .scale__brand{border-color:var(--line-2);box-shadow:0 12px 32px -18px rgba(17,17,22,.32)}
+
+/* images feel softer on a light canvas */
+html[data-theme="light"] .case__photo img{filter:grayscale(.3)}
+html[data-theme="light"] .portrait img{filter:grayscale(.55) contrast(1.01)}

@@ -26,6 +26,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
+<script>
+  /* set theme before paint to avoid a flash */
+  (function(){try{var t=localStorage.getItem("pf-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+
 <link rel="stylesheet" href="/myportfolio.css" />
 
 <script type="application/ld+json">
@@ -74,7 +79,13 @@
     <a href="#about">About</a>
     <a href="#contact" class="nav__cta">Let's talk</a>
   </nav>
-  <a class="nav__home" href="/" title="Back to AnalystWorld">Analyst World <span>↗</span></a>
+  <div class="nav__tools">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+      <svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="nav__home" href="/" title="Back to AnalystWorld">Analyst World <span>↗</span></a>
+  </div>
 </header>
 
 <main id="top">
@@ -339,7 +350,8 @@
         <li>Python</li><li>Pandas</li><li>SQL / MySQL</li><li>Power BI (DAX)</li>
       </ul>
     </div>
-    <figure class="proj__scale reveal" aria-hidden="true">
+    <figure class="proj__scale reveal">
+      <div class="scale__brand"><img src="/images/portfolio/zepto-logo.webp" alt="Zepto" width="200" height="86" loading="lazy" /></div>
       <div class="scale__num"><span data-count="2.3" data-decimals="1">0</span>M+</div>
       <div class="scale__lab">orders analysed</div>
       <div class="scale__grid">
