@@ -346,3 +346,116 @@ section{position:relative}
   .proj__stats{grid-template-columns:1fr}
   .skillcol li{font-size:14px}
 }
+
+/* ============================================================
+   PREMIUM MOTION PASS  ·  chaos -> clarity
+   Additive layer. Every effect degrades to a static page when
+   JS is off or the visitor asks for reduced motion.
+   ============================================================ */
+
+/* --- data-canvas grid behind the hero --- */
+.hero__grid{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(118% 86% at 50% 40%,#000,transparent 70%);
+  mask-image:radial-gradient(118% 86% at 50% 40%,#000,transparent 70%);
+  opacity:0;transition:opacity 1.4s var(--ease)}
+.hero.loaded .hero__grid{opacity:1}
+
+/* --- floating "data junk" (chaos state) --- */
+.junk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.junk b{position:absolute;font-family:var(--font-d);font-weight:400;font-size:12px;letter-spacing:.03em;
+  color:rgba(255,255,255,.06);white-space:nowrap;animation:junkDrift linear infinite}
+.junk b.err{color:rgba(236,28,43,.14)}
+@keyframes junkDrift{0%{transform:translateY(8px)}100%{transform:translateY(-10px)}}
+
+/* --- chip chaos flicker (transform/opacity are driven by JS, so flicker only colour/shadow) --- */
+.chip.glitch{animation:chipFlk 4s steps(1) infinite;animation-delay:var(--gd,0s)}
+@keyframes chipFlk{
+  0%,93%,100%{text-shadow:none}
+  94%{text-shadow:-1.5px 0 rgba(236,28,43,.55);color:rgba(255,255,255,.5)}
+  96%{text-shadow:1.5px 0 rgba(236,28,43,.4)}
+  97%{text-shadow:none}
+}
+
+/* --- decode / scramble text --- */
+[data-scrambled].is-decoding{color:var(--accent)}
+
+/* --- staged hero entrance (only when JS is on) --- */
+.js .hero__inner>*{opacity:0;transform:translateY(24px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .hero.loaded .hero__inner>*{opacity:1;transform:none}
+.hero.loaded .hero__eyebrow{transition-delay:.06s}
+.hero.loaded .hero__title{transition-delay:.2s}
+.hero.loaded .hero__sub{transition-delay:.44s}
+.hero.loaded .hero__metrics{transition-delay:.6s}
+/* one-time flare on the highlighter when the hero settles */
+.hero.loaded .hl{animation:markFlare 1.5s var(--ease) .6s both}
+@keyframes markFlare{0%,100%{box-shadow:0 0 0 rgba(255,216,58,0)}32%{box-shadow:0 0 28px rgba(255,216,58,.55)}}
+
+/* --- traveling pulse of current along the wire --- */
+.spine__pulse{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--accent),0 0 22px var(--glow);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .35s;z-index:2}
+.spine.active .spine__pulse{opacity:1}
+.spine__node.lit{animation:nodePing 1s var(--ease)}
+@keyframes nodePing{
+  0%{box-shadow:0 0 0 0 rgba(236,28,43,.55),0 0 14px var(--glow)}
+  100%{box-shadow:0 0 0 11px rgba(236,28,43,0),0 0 14px var(--glow)}
+}
+
+/* --- premium reveal: directional + subtle blur-in (overrides baseline) --- */
+.reveal{opacity:0;transform:translateY(32px);filter:blur(7px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal[data-rev="left"]{transform:translateX(-40px)}
+.reveal[data-rev="right"]{transform:translateX(40px)}
+.reveal[data-rev="scale"]{transform:scale(.94)}
+
+/* --- nav active-section --- */
+.nav__links a.active:not(.nav__cta){color:var(--accent)}
+
+/* --- energize micro-interactions --- */
+.stat--accent{transition:box-shadow .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease)}
+.case:hover .stat--accent{box-shadow:0 0 34px -12px var(--glow)}
+.contact__btn--primary{position:relative;overflow:hidden}
+.contact__btn--primary::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s var(--ease)}
+.contact__btn--primary:hover::after{transform:translateX(120%)}
+
+/* --- contact: the wire plugs in --- */
+.plug-wrap{display:flex;justify-content:center;margin:2px auto 30px}
+.plug{width:min(260px,80%);height:46px;overflow:visible}
+.plug line,.plug rect{stroke:var(--line-2);stroke-width:2;fill:none;transition:stroke .6s var(--ease)}
+.plug .plug__male{transform:translateX(-22px);transition:transform .7s var(--ease) .1s}
+.plug .plug__spark{fill:var(--accent);opacity:0;transition:opacity .3s}
+.contact.plugged .plug .plug__male{transform:translateX(0)}
+.contact.plugged .plug .plug__wire,
+.contact.plugged .plug .plug__male line,
+.contact.plugged .plug .plug__male rect,
+.contact.plugged .plug .plug__female rect,
+.contact.plugged .plug .plug__female line{stroke:var(--accent)}
+.contact.plugged .plug .plug__spark{opacity:1;animation:sparkPop .6s var(--ease) .5s}
+@keyframes sparkPop{0%{r:2}45%{r:7}100%{r:3}}
+
+/* one-time page flash when the plug clicks in */
+.flash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 62%,var(--glow),transparent 58%)}
+.flash.go{animation:flashOnce 1.1s var(--ease)}
+@keyframes flashOnce{0%{opacity:0}20%{opacity:.55}100%{opacity:0}}
+
+/* ---------- reduced motion: flatten the whole premium layer ---------- */
+@media (prefers-reduced-motion:reduce){
+  .reveal{filter:none!important}
+  .js .hero__inner>*{opacity:1!important;transform:none!important;transition:none!important}
+  .hero__grid{opacity:1;transition:none}
+  .junk,.spine__pulse{display:none}
+  .chip.glitch{animation:none}
+  .hl,.spine__node.lit,.flash.go,.contact.plugged .plug .plug__spark{animation:none!important}
+  .plug .plug__male{transform:none!important;transition:none}
+  .plug line,.plug rect{stroke:var(--accent)}
+  .plug .plug__spark{opacity:1}
+}

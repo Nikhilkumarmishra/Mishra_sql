@@ -59,6 +59,7 @@
     <span class="spine__node" style="top:64%"></span>
     <span class="spine__node" style="top:82%"></span>
   </div>
+  <span class="spine__pulse"></span>
 </div>
 
 <!-- ============ NAV ============ -->
@@ -80,6 +81,8 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="junk" aria-hidden="true"></div>
   <div class="hero__noise" aria-hidden="true">
     <span class="chip" data-x="-32" data-y="-18">Messy data</span>
     <span class="chip" data-x="30"  data-y="-26">Funnel leakage</span>
@@ -92,7 +95,7 @@
   </div>
 
   <div class="hero__inner">
-    <p class="hero__eyebrow"><span class="dot"></span> Business &amp; Data Analyst · Growth, BI &amp; AI</p>
+    <p class="hero__eyebrow"><span class="dot"></span> <span class="eyb" data-scramble>Business &amp; Data Analyst · Growth, BI &amp; AI</span></p>
     <h1 class="hero__title">
       I build systems that turn
       <span class="red">data</span> into
@@ -459,6 +462,20 @@
       If you have messy data and a decision riding on it, that's exactly my kind of problem. Drop me
       a message and let's talk.
     </p>
+    <div class="plug-wrap">
+      <svg class="plug" viewBox="0 0 260 46" aria-hidden="true">
+        <line class="plug__wire" x1="0" y1="23" x2="108" y2="23" stroke-linecap="round" />
+        <g class="plug__male">
+          <line x1="108" y1="23" x2="124" y2="23" stroke-linecap="round" />
+          <rect x="120" y="16" width="11" height="14" rx="3" />
+        </g>
+        <g class="plug__female">
+          <rect x="136" y="12" width="15" height="22" rx="4" />
+          <line x1="151" y1="23" x2="260" y2="23" stroke-linecap="round" />
+        </g>
+        <circle class="plug__spark" cx="133" cy="23" r="3" />
+      </svg>
+    </div>
     <div class="contact__links">
       <a class="contact__btn contact__btn--primary" href="mailto:nikhilkumarmishra766@gmail.com">Email me <span>↗</span></a>
       <a class="contact__btn" href="https://www.linkedin.com/in/nikhilkumarmishra-" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
@@ -473,6 +490,8 @@
 </section>
 
 </main>
+
+<div class="flash" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
