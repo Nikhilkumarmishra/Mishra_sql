@@ -315,23 +315,24 @@
     </figure>
   </article>
 
-  <!-- BLINKIT -->
-  <article class="proj proj--data reveal" id="blinkit">
+  <!-- ZEPTO -->
+  <article class="proj proj--data reveal" id="zepto">
     <div class="proj__text">
-      <p class="proj__tag">Data analysis · Python · Power BI</p>
-      <h3>Blinkit Sales Analysis</h3>
+      <p class="proj__tag">Quick commerce analysis · Python · Power BI</p>
+      <h3>Zepto Sales Analysis</h3>
       <p class="proj__desc">
-        A full, start to finish look at a large retail sales dataset. From raw data all the way to a
-        Power BI dashboard you can actually take decisions from. The whole point was to answer real
-        business questions, not just crunch rows.
+        A full, start to finish dig into a Zepto style quick commerce dataset: 2.3 million orders from
+        1,139 dark stores, spread across 20+ tables that I cleaned and joined into one model with Python
+        and Pandas. Quick commerce runs on wafer thin margins, so the whole aim was simple: find where
+        the money actually leaks.
       </p>
       <div class="proj__questions">
-        <p class="proj__qh">What I did</p>
+        <p class="proj__qh">What the data showed</p>
         <ul>
-          <li>Profiled 3.8M+ rows across 37 columns in Python and Pandas to check data quality and structure.</li>
-          <li>Did full cleaning and data modelling into a clean, analysis-ready schema, then loaded it into MySQL.</li>
-          <li>Ran EDA across sales, orders, customer behaviour and category performance.</li>
-          <li>Built an interactive Power BI dashboard (DAX) on revenue trends, product performance and customers.</li>
+          <li>The top 22% of dark stores brought in 78% of the contribution margin. Mature metro stores were pushing 2,500 to 3,000+ orders a day, while newer Tier-2 stores sat under 600 and bled fixed rent. That is exactly where any expansion call should start.</li>
+          <li>Orders under ₹200 were 35% of daily volume but lost money once the ~₹46 delivery cost was in. Average order value was only about ₹387, so nudging one ₹80 impulse item into the cart flipped those orders profitable.</li>
+          <li>Deliveries inside 1.8 km cost ₹38 and hit the 10 minute promise 94% of the time. Anything past 2.8 km crossed ₹60 and caused 65% of the late-delivery refunds, so a tighter catchment beat a wider radius.</li>
+          <li>A 24 hour stockout on top dairy and fresh SKUs cut store conversion by 30%, because people drop the whole cart, not just one item. And the top 18% of users, ordering 6+ times a month, drove more than half of all net order value.</li>
         </ul>
       </div>
       <ul class="proj__stack">
@@ -339,14 +340,14 @@
       </ul>
     </div>
     <figure class="proj__scale reveal" aria-hidden="true">
-      <div class="scale__num"><span data-count="3.8" data-decimals="1">0</span>M+</div>
-      <div class="scale__lab">sales records analysed</div>
+      <div class="scale__num"><span data-count="2.3" data-decimals="1">0</span>M+</div>
+      <div class="scale__lab">orders analysed</div>
       <div class="scale__grid">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-      <div class="scale__cols"><b data-count="37">0</b> columns</div>
+      <div class="scale__cols"><b data-count="1139">0</b> dark stores · 20+ tables</div>
     </figure>
   </article>
 </section>
